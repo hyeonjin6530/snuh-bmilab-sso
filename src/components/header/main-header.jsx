@@ -13,7 +13,7 @@ export default function MainHeader() {
       <div className="container mx-auto flex items-center justify-between px-4 py-4">
         <div className="flex items-center gap-2">
           <img
-            src="/snuh-bmi-lab-logo.svg"
+            src="/assets/snuh-bmi-lab-logo.svg"
             alt="BMI Lab Logo"
             width={115}
             height={30}
