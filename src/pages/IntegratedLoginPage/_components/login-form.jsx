@@ -23,7 +23,7 @@ export function LoginForm() {
   return (
     <Card className="border-border/50 shadow-lg">
       <form onSubmit={handleSubmit}>
-        <CardContent className="space-y-4 pt-6">
+        <CardContent className="space-y-4 py-6">
           <div className="space-y-2">
             <Label htmlFor="username">아이디</Label>
             <Input
@@ -52,11 +52,11 @@ export function LoginForm() {
             {isLoading ? '로그인 중...' : '로그인'}
           </Button>
 
-          <p className="text-muted-foreground text-center text-sm">
+          <p className="text-center text-sm text-muted-foreground">
             계정이 없으신가요?{' '}
             <Link
               to="/register"
-              className="text-primary font-medium hover:underline"
+              className="font-medium text-primary hover:underline"
             >
               회원가입
             </Link>

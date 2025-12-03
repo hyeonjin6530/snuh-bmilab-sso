@@ -23,7 +23,7 @@ export function RegisterForm() {
   return (
     <Card className="border-border/50 shadow-lg">
       <form onSubmit={handleSubmit}>
-        <CardContent className="space-y-4 pt-6">
+        <CardContent className="space-y-4 py-6">
           <div className="space-y-2">
             <Label htmlFor="signup-username">아이디</Label>
             <Input
@@ -96,9 +96,9 @@ export function RegisterForm() {
             {isLoading ? '가입 중...' : '회원가입'}
           </Button>
 
-          <p className="text-muted-foreground text-center text-sm">
+          <p className="text-center text-sm text-muted-foreground">
             이미 계정이 있으신가요?{' '}
-            <Link to="/" className="text-primary font-medium hover:underline">
+            <Link to="/" className="font-medium text-primary hover:underline">
               로그인
             </Link>
           </p>

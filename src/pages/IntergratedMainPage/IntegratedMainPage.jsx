@@ -9,30 +9,14 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Database, Earth, Workflow } from 'lucide-react';
+import MainHeader from '@/components/header/main-header.jsx';
 
 export default function IntegratedMainPage() {
   return (
     <div className="min-h-full w-full bg-gradient-to-b from-blue-50 to-white">
       {/* Header */}
-      <header className="sticky top-0 z-10 border-b border-border/50 bg-card/50 backdrop-blur-sm">
-        <div className="container mx-auto flex items-center justify-between px-4 py-4">
-          <div className="flex items-center gap-2">
-            <img
-              src="/snuh-bmi-lab-logo.svg"
-              alt="BMI Lab Logo"
-              width={115}
-              height={30}
-              className="bg-transparent"
-            />
+      <MainHeader />
 
-            {/*<h1 className="text-xl font-bold text-foreground">Data Platform</h1>*/}
-          </div>
-
-          <Button variant="outline" asChild>
-            <Link to="/">로그아웃</Link>
-          </Button>
-        </div>
-      </header>
       {/* Main */}
       <main className="mx-auto flex min-h-[calc(100vh-60px)] flex-col items-center justify-center px-4 py-12">
         <div className="mx-auto max-w-4xl">
