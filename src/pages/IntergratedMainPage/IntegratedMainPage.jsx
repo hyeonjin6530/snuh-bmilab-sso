@@ -1,6 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -57,7 +55,7 @@ export default function IntegratedMainPage() {
 
             {/* Canvas */}
             <a
-              href="http://172.23.100.146:6050/"
+              href="http://172.23.100.146:6050"
               target="_self"
               className="group"
             >
@@ -81,7 +79,7 @@ export default function IntegratedMainPage() {
 
             {/* Data Center */}
             <a
-              href="http://172.23.100.146:9108/"
+              href="http://172.23.100.146:9108"
               target="_self"
               className="group"
             >
