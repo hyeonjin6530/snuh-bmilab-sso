@@ -5,19 +5,42 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 
+import Cookies from 'js-cookie';
+import { loginApi } from '@/apis/login.js';
+
 export function LoginForm() {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
 
-    // Simulate login
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      const data = await loginApi({ id: username, pw: password });
+
+      console.log('로그인 성공:', data);
+
+      // 쿠키에 저장
+      Cookies.set('token', data.token, {
+        expires: 1, // 1일 유지
+        secure: false, // HTTPS면 true로
+        sameSite: 'Lax',
+      });
+
+      Cookies.set('userId', data.id);
+      Cookies.set('role', data.role);
+
       navigate('/main');
-    }, 1000);
+    } catch (error) {
+      console.error('로그인 실패:', error);
+      alert('로그인 실패! 아이디 또는 비밀번호를 확인하세요.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -32,6 +55,8 @@ export function LoginForm() {
               placeholder="아이디를 입력하세요"
               required
               disabled={isLoading}
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
             />
           </div>
 
@@ -43,6 +68,8 @@ export function LoginForm() {
               placeholder="비밀번호를 입력하세요"
               required
               disabled={isLoading}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
         </CardContent>
