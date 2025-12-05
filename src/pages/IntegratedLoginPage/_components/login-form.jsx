@@ -32,6 +32,7 @@ export function LoginForm() {
       });
 
       Cookies.set('userId', data.id);
+      Cookies.set('name', data.name);
       Cookies.set('role', data.role);
 
       navigate('/main');
